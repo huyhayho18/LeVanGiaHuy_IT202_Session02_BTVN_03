@@ -13,5 +13,6 @@ create table orders (
 	ordersId int primary key,
     ordersDate datetime default (current_timestamp()),
     price decimal(10,2) check (price >= 0)  not null,
-    customerId int not null
+    customerId int not null,
+    foreign key(customerId) references customers (customerId)
 )
